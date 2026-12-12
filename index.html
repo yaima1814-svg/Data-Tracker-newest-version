@@ -2860,6 +2860,65 @@ function calendarKey(
 }
 
 
+function applyAlternatingCalendarPattern(
+    year,
+    month,
+    day,
+    firstPerson
+) {
+
+    if (
+        firstPerson !== "Angelo" &&
+        firstPerson !== "Matthew"
+    ) {
+        return;
+    }
+
+
+    const currentDate =
+        new Date(
+            year,
+            month,
+            day
+        );
+
+    const endDate =
+        new Date(
+            year + 1,
+            0,
+            1
+        );
+
+    let person = firstPerson;
+
+
+    while (
+        currentDate < endDate
+    ) {
+
+        const key =
+            calendarKey(
+                currentDate.getFullYear(),
+                currentDate.getMonth(),
+                currentDate.getDate()
+            );
+
+
+        calendarData[key] = person;
+
+        person =
+            person === "Angelo"
+                ? "Matthew"
+                : "Angelo";
+
+
+        currentDate.setDate(
+            currentDate.getDate() + 1
+        );
+    }
+}
+
+
 function renderCalendar() {
 
     const yearElement =
@@ -3152,12 +3211,23 @@ function renderCalendar() {
                         select.value;
 
 
+                    applyAlternatingCalendarPattern(
+                        year,
+                        month,
+                        day,
+                        select.value
+                    );
+
+
                     localStorage.setItem(
                         "showerCalendarData",
                         JSON.stringify(
                             calendarData
                         )
                     );
+
+
+                    renderCalendar();
 
 
                     scheduleSharedAppSave();
